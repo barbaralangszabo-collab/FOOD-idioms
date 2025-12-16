@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Food Idioms Challenge 🍬</title>
+
+<style>
+:root{
+  /* Harmonised with the sweets image (pink/turquoise/saffron/plum) */
+  --bg:#faf6f2;            /* warm cream */
+  --panel:#ffffff;
+  --accent:#4b1d3f;        /* deep plum */
+  --accent-light:#9bc59d;  /* pistachio green */
+  --highlight:#f2b705;     /* saffron */
+  --correct:#2f7d5b;       /* green */
+  --incorrect:#9b1c31;     /* berry red */
+}
+
+*{
+  box-sizing:border-box;
+  font-family:Calibri, Arial, sans-serif;
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  font-size:20px;
+}
+
+.container{
+  max-width:100%;
+  padding:14px;
+  background:var(--panel);
+}
+
+/* Headings */
+h1{
+  color:var(--accent);
+  font-size:2rem;
+  margin-bottom:6px;
+  border-bottom:3px solid var(--accent-light);
+}
+h3{
+  font-size:1.35rem;
+  margin:14px 0 6px;
+  color:var(--accent);
+}
+
+/* Image */
+.image-wrapper{
+  width:100%;
+  height:160px;
+  overflow:hidden;
+  margin-bottom:6px;
+  border-radius:8px;
+}
+.image-wrapper img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Instructions */
+.instructions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  background:#fff4e6;
+  padding:10px 14px;
+  border-left:6px solid var(--highlight);
+  border-radius:6px;
+  font-weight:600;
+  margin-bottom:10px;
+}
+.instructions span::before{ content:"• "; }
+
+/* Word bank */
+.word-bank{
+  background:#fff4e6;
+  padding:10px;
+  border-radius:8px;
+}
+.word-item{
+  background:white;
+  padding:10px 12px;
+  margin-bottom:6px;
+  border-left:5px solid var(--accent-light);
+  border-radius:6px;
+  cursor:pointer;
+  transition:transform .1s ease;
+}
+.word-item:hover{ transform:scale(1.01); }
+
+.word-idiom{
+  font-weight:bold;
+  color:var(--accent);
+  font-size:1.25rem;
+}
+.word-meaning{ font-size:1.1rem; }
+
+/* Questions */
+.question{
+  background:white;
+  padding:8px 10px;
+  margin-bottom:6px;
+  border-left:5px solid var(--highlight);
+  border-radius:6px;
+  font-size:1.15rem;
+}
+input{
+  display:block;
+  width:100%;
+  margin-top:4px;
+  font-size:1.2rem;
+  font-weight:bold;
+  color:var(--accent);
+  border:3px solid var(--accent);
+  border-radius:6px;
+  padding:6px;
+}
+
+/* Feedback */
+.feedback{
+  margin-left:6px;
+  font-weight:bold;
+  font-size:1.2rem;
+}
+.correct{ color:var(--correct); }
+.incorrect{ color:var(--incorrect); }
+
+/* Buttons */
+button{
+  width:100%;
+  margin-top:8px;
+  padding:10px;
+  font-size:1.1rem;
+  background:var(--highlight);
+  color:#3b2200;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+}
+button + button{
+  background:var(--accent);
+  color:white;
+}
+
+/* Results */
+#results{
+  margin-top:8px;
+  font-weight:bold;
+  font-size:1.2rem;
+  text-align:center;
+  color:var(--accent);
+}
+
+/* Desktop */
+@media (min-width:768px){
+  body{ font-size:21px; }
+  .container{
+    max-width:980px;
+    margin:16px auto;
+    padding:18px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.12);
+    border-radius:10px;
+  }
+  .image-wrapper{ height:220px; }
+
+  .word-bank{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:8px;
+  }
+  .word-item{ margin-bottom:0; }
+
+  input{
+    width:auto;
+    min-width:300px;
+    display:inline-block;
+    margin-left:6px;
+  }
+  button{
+    width:auto;
+    padding:8px 18px;
+    margin-right:6px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>🍬 Food-Related Idioms</h1>
+
+  <div class="image-wrapper">
+    <!-- IMPORTANT: image file must be in same folder as this HTML -->
+    <img src="./TIVE%20FOOD%20(3).png" alt="Assorted sweets and snacks">
+  </div>
+
+  <div class="instructions">
+    <span>Read the idioms</span>
+    <span>Tap a gap</span>
+    <span>Tap an idiom</span>
+    <span>Check your answers</span>
+  </div>
+
+  <h3>📖 Tap an idiom to use it</h3>
+  <div class="word-bank">
+
+    <div class="word-item" onclick="insert('piece of cake')">
+      <div class="word-idiom">piece of cake</div>
+      <div class="word-meaning">Very easy.</div>
+    </div>
+
+    <div class="word-item" onclick="insert('spills the beans')">
+      <div class="word-idiom">spills the beans</div>
+      <div class="word-meaning">Reveals a secret.</div>
+    </div>
+
+    <div class="word-item" onclick="insert('bring home the bacon')">
+      <div class="word-idiom">bring home the bacon</div>
+      <div class="word-meaning">Earn a living.</div>
+    </div>
+
+    <div class="word-item" onclick="insert('full of beans')">
+      <div class="word-idiom">full of beans</div>
+      <div class="word-meaning">Energetic and enthusiastic.</div>
+    </div>
+
+    <div class="word-item" onclick="insert('bigger fish to fry')">
+      <div class="word-idiom">bigger fish to fry</div>
+      <div class="word-meaning">More important things to do.</div>
+    </div>
+
+  </div>
+
+  <h3>✏️ Complete the sentences</h3>
+
+  <div class="question" data-answer="piece of cake">
+    1. The math test was a
+    <input onclick="selectInput(this)">
+    <span class="feedback"></span>
+  </div>
+
+  <div class="question" data-answer="spills the beans">
+    2. Who
+    <input onclick="selectInput(this)">
+    about the surprise?
+    <span class="feedback"></span>
+  </div>
+
+  <div class="question" data-answer="bring home the bacon">
+    3. She works hard to
+    <input onclick="selectInput(this)">
+    for her family.
+    <span class="feedback"></span>
+  </div>
+
+  <div class="question" data-answer="full of beans">
+    4. The kids were
+    <input onclick="selectInput(this)">
+    after the party.
+    <span class="feedback"></span>
+  </div>
+
+  <div class="question" data-answer="bigger fish to fry">
+    5. I can’t argue now — I’ve got
+    <input onclick="selectInput(this)">
+    <span class="feedback"></span>
+  </div>
+
+  <button onclick="check()">Check Answers</button>
+  <button onclick="resetAll()">Try Again</button>
+
+  <div id="results"></div>
+
+</div>
+
+<script>
+let activeInput = null;
+
+function selectInput(input){
+  activeInput = input;
+  // Optional tiny UX hint: focus the chosen input
+  input.focus();
+}
+
+function insert(text){
+  if (activeInput) activeInput.value = text;
+}
+
+function normalize(t){
+  return (t || "").trim().toLowerCase();
+}
+
+function check(){
+  let score = 0;
+
+  document.querySelectorAll('.question').forEach(q => {
+    const input = q.querySelector('input');
+    const feedback = q.querySelector('.feedback');
+    const answer = q.dataset.answer;
+
+    if (normalize(input.value) === answer){
+      feedback.textContent = " ✅";
+      feedback.className = "feedback correct";
+      score++;
+    } else {
+      feedback.textContent = " ❌";
+      feedback.className = "feedback incorrect";
+    }
+  });
+
+  document.getElementById('results').textContent = `Score: ${score} / 5`;
+}
+
+function resetAll(){
+  document.querySelectorAll('input').forEach(i => i.value = "");
+  document.querySelectorAll('.feedback').forEach(f => f.textContent = "");
+  document.getElementById('results').textContent = "";
+  activeInput = null;
+}
+</script>
+
+</body>
+</html>
